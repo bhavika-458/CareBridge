@@ -1,9 +1,11 @@
 package com.carebridge.api_gateway.security;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 
+import javax.crypto.SecretKey;
+
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -14,11 +16,10 @@ import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import reactor.core.publisher.Mono;
-
-import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 
 @Component
 public class JwtAuthenticationFilter implements WebFilter {
@@ -44,6 +45,13 @@ public class JwtAuthenticationFilter implements WebFilter {
         System.out.println(
                 ">>> JwtAuthenticationFilter EXECUTED: " + path
         );
+
+        // Let browser preflight (OPTIONS) requests through; they carry no token
+        if (HttpMethod.OPTIONS.equals(exchange.getRequest().getMethod())) {
+            return chain.filter(exchange);
+        }
+
+        // Public endpoints
 
         // Public endpoints
         if (path.startsWith("/auth/")

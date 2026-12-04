@@ -2231,3 +2231,295 @@ a:hover {
     align-items: flex-start;
   }
 }
+
+/* Login and live patient care screens */
+[hidden] {
+  display: none !important;
+}
+
+.app-header {
+  min-height: 76px;
+  padding: 12px max(24px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-card-white);
+  border-bottom: 1px solid var(--color-border-warm);
+}
+
+.app-brand {
+  color: var(--color-primary-teal);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.carebridge-main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 48px auto;
+  flex: 1;
+}
+
+.login-panel {
+  width: min(100%, 460px);
+  margin: 36px auto;
+  padding: 36px;
+  background: var(--color-card-white);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--color-primary-teal);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.login-panel h1,
+.patients-heading h1 {
+  color: var(--color-text-navy);
+  font-size: var(--font-size-2xl);
+}
+
+.intro-text {
+  margin: 8px 0 24px;
+  color: var(--color-text-navy-muted);
+}
+
+.app-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.app-form-group label {
+  color: var(--color-text-navy);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.app-form-group input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: var(--color-text-navy);
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.app-form-group input:focus {
+  outline: 2px solid var(--color-primary-teal);
+  outline-offset: 2px;
+}
+
+.app-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.app-message {
+  min-height: 1.5em;
+  margin: 8px 0;
+  color: var(--color-accent-coral);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.patients-heading {
+  margin-bottom: 18px;
+}
+
+.care-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.patient-list-panel,
+.today-care-panel {
+  padding: 24px;
+  background: var(--color-card-white);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.patient-list-panel h2,
+.today-care-panel h2 {
+  color: var(--color-text-navy);
+  font-size: var(--font-size-lg);
+}
+
+.patient-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.patient-list-button {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-text-navy);
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.patient-list-button:hover,
+.patient-list-button:focus-visible {
+  background: var(--color-primary-teal-light);
+  border-color: var(--color-primary-teal);
+}
+
+.patient-list-name {
+  font-weight: 700;
+}
+
+.patient-list-room {
+  color: var(--color-text-navy-muted);
+  font-size: var(--font-size-xs);
+}
+
+.care-card-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-warm);
+}
+
+.normal-summary,
+.concern-banner {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.normal-summary {
+  color: var(--color-mint-dark);
+  background: var(--color-mint-light);
+}
+
+.concern-banner {
+  color: #ffffff;
+  background: var(--color-accent-coral);
+}
+
+.patient-details {
+  margin: 4px 0 0;
+}
+
+.patient-detail {
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: minmax(100px, 0.7fr) 1.3fr;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border-warm);
+}
+
+.patient-detail:last-child {
+  border-bottom: 0;
+}
+
+.patient-detail dt {
+  color: var(--color-text-navy-muted);
+  font-weight: 600;
+}
+
+.patient-detail dd {
+  color: var(--color-text-navy);
+  font-weight: 700;
+}
+
+.empty-care {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-text-navy-muted);
+  text-align: center;
+}
+
+.empty-care h2 {
+  color: var(--color-text-navy);
+}
+
+@media (max-width: 700px) {
+  .app-header {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .carebridge-main {
+    margin-top: 28px;
+  }
+
+  .login-panel {
+    margin-top: 12px;
+    padding: 26px 22px;
+  }
+
+  .care-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Phase 1 additions: Patient ID lookup bar and concern dot indicator
+   ========================================================================== */
+
+/* Lookup bar sits between the heading and the patient list */
+.lookup-bar {
+  margin-bottom: 20px;
+}
+
+.lookup-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lookup-row input {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px 14px;
+  color: var(--color-text-navy);
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border-warm);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.lookup-row input:focus {
+  outline: 2px solid var(--color-primary-teal);
+  outline-offset: 2px;
+}
+
+/* Small coral dot shown on patient list buttons with an active concern */
+.concern-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent-coral);
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: auto;
+}

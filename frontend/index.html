@@ -21,18 +21,56 @@
       <h1 id="login-title">Welcome to CareBridge</h1>
       <p class="intro-text">Sign in to see the patients in your care.</p>
 
-      <form id="login-form" novalidate>
-        <div class="app-form-group">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="username" required />
-        </div>
-        <div class="app-form-group">
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required />
-        </div>
-        <p class="app-message" id="login-message" role="alert" aria-live="polite"></p>
-        <button class="btn btn-teal app-submit" id="login-button" type="submit">Log in</button>
-      </form>
+      <!-- Login form -->
+      <div id="login-panel-inner">
+        <form id="login-form" novalidate>
+          <div class="app-form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="app-form-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p class="app-message" id="login-message" role="alert" aria-live="polite"></p>
+          <button class="btn btn-teal app-submit" id="login-button" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch-text">
+          No account?
+          <button class="btn-link-muted" id="show-register-button" type="button">Register</button>
+        </p>
+      </div>
+
+      <!-- Register form (hidden until "Register" is clicked) -->
+      <div id="register-panel-inner" hidden>
+        <form id="register-form" novalidate>
+          <div class="app-form-group">
+            <label for="reg-name">Full name</label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="app-form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="app-form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required />
+          </div>
+          <div class="app-form-group">
+            <label for="reg-role">Role</label>
+            <select id="reg-role" name="role" class="app-select">
+              <option value="CAREGIVER">Caregiver</option>
+              <option value="GUARDIAN">Guardian</option>
+            </select>
+          </div>
+          <p class="app-message" id="register-message" role="alert" aria-live="polite"></p>
+          <button class="btn btn-teal app-submit" id="register-button" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch-text">
+          Already have an account?
+          <button class="btn-link-muted" id="show-login-button" type="button">Log in</button>
+        </p>
+      </div>
     </section>
 
     <!-- ── PATIENTS VIEW ────────────────────────────────────── -->
@@ -63,6 +101,66 @@
       </div>
 
       <p class="app-message" id="patients-message" role="status" aria-live="polite"></p>
+
+      <!-- Add patient form — visible only to GUARDIANs (shown/hidden by JS) -->
+      <div id="add-patient-section" hidden>
+        <div class="add-patient-bar">
+          <button class="btn btn-teal btn-sm" id="toggle-add-patient-button" type="button">
+            + Add patient
+          </button>
+        </div>
+
+        <div id="add-patient-form-wrapper" hidden>
+          <form id="add-patient-form" class="add-patient-form" novalidate>
+            <h3 style="margin-bottom:18px; color:#183B42;">New patient</h3>
+
+            <div class="add-patient-fields">
+              <div class="app-form-group">
+                <label for="ap-patientId">Patient ID</label>
+                <input id="ap-patientId" name="patientId" type="text" placeholder="e.g. SC1032" required />
+              </div>
+              <div class="app-form-group">
+                <label for="ap-name">Name</label>
+                <input id="ap-name" name="name" type="text" required />
+              </div>
+              <div class="app-form-group">
+                <label for="ap-room">Room</label>
+                <input id="ap-room" name="room" type="text" placeholder="e.g. 10A" />
+              </div>
+              <div class="app-form-group">
+                <label for="ap-condition">Condition</label>
+                <input id="ap-condition" name="condition" type="text" placeholder="e.g. Dementia" />
+              </div>
+              <div class="app-form-group">
+                <label for="ap-mood">Mood</label>
+                <input id="ap-mood" name="mood" type="text" placeholder="e.g. Calm" />
+              </div>
+              <div class="app-form-group">
+                <label class="checkbox-label">
+                  <input id="ap-facilityRegistered" name="facilityRegistered" type="checkbox" />
+                  Registered with facility
+                </label>
+              </div>
+              <div class="app-form-group" id="ap-doctor-group">
+                <label for="ap-doctorName">Doctor name</label>
+                <input id="ap-doctorName" name="doctorName" type="text" />
+              </div>
+              <div class="app-form-group">
+                <label for="ap-caregiverEmail">Assign to caregiver (email)</label>
+                <input id="ap-caregiverEmail" name="assignedCaregiverEmail" type="email"
+                       placeholder="caregiver@example.com" />
+              </div>
+            </div>
+
+            <p class="app-message" id="add-patient-message" role="alert" aria-live="polite"></p>
+
+            <div class="add-patient-actions">
+              <button class="btn btn-teal" id="add-patient-button" type="submit">Save patient</button>
+              <button class="btn btn-outline-teal" id="cancel-add-patient-button" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
 
       <div class="care-layout">
         <!-- Patient list -->

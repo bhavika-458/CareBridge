@@ -41,8 +41,8 @@ public class AuthController {
     @PostMapping("/auth/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
 
-        String name = body.get("name");
-        String email = body.get("email");
+        String name     = body.get("name");
+        String email    = body.get("email");
         String password = body.get("password");
 
         if (name == null || name.isBlank()
@@ -53,6 +53,18 @@ public class AuthController {
                     .body("Name, email and password are required");
         }
 
+        // role is optional; default to CAREGIVER
+        String role = body.getOrDefault("role", "CAREGIVER");
+        if (role == null || role.isBlank()) {
+            role = "CAREGIVER";
+        }
+        // Only CAREGIVER and GUARDIAN are accepted
+        if (!role.equals("CAREGIVER") && !role.equals("GUARDIAN")) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Role must be CAREGIVER or GUARDIAN");
+        }
+
         if (userRepository.findByEmail(email).isPresent()) {
             return ResponseEntity
                     .status(HttpStatus.CONFLICT)
@@ -61,6 +73,7 @@ public class AuthController {
 
         User user = new User(name, email, "local", null);
         user.setPassword(passwordEncoder.encode(password));
+        user.setRole(role);
         userRepository.save(user);
 
         return ResponseEntity

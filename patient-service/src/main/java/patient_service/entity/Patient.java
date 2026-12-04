@@ -26,6 +26,9 @@ public class Patient {
     private String doctorName;
     private boolean hasActiveConcern;
 
+    // Email of the caregiver responsible for this patient
+    private String assignedCaregiverEmail;
+
     public Patient() {
     }
 
@@ -99,5 +102,13 @@ public class Patient {
 
     public void setHasActiveConcern(boolean hasActiveConcern) {
         this.hasActiveConcern = hasActiveConcern;
+    }
+
+    public String getAssignedCaregiverEmail() {
+        return assignedCaregiverEmail;
+    }
+
+    public void setAssignedCaregiverEmail(String assignedCaregiverEmail) {
+        this.assignedCaregiverEmail = assignedCaregiverEmail;
     }
 }
